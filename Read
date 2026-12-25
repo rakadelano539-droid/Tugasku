@@ -1,0 +1,31 @@
+# Tugasku
+By ray
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tugasku</title>
+<body style="font-family:sans-serif;padding:16px">
+<h2>Tugasku</h2>
+<input id="isi" placeholder="Tulis tugas">
+<button onclick="tambah()">Tambah</button>
+<ul id="daftar"></ul>
+<p>Ketuk tugas untuk menghapus.</p>
+<script>
+let data = JSON.parse(localStorage.getItem('tugas') || '[]');
+function tampil() {
+  daftar.innerHTML = '';
+  data.forEach((t, i) => {
+    const li = document.createElement('li');
+    li.textContent = t;
+    li.onclick = () => { data.splice(i, 1); tampil(); };
+    daftar.appendChild(li);
+  });
+  localStorage.setItem('tugas', JSON.stringify(data));
+}
+function tambah() {
+  if (isi.value.trim()) data.push(isi.value.trim());
+  isi.value = '';
+  tampil();
+}
+tampil();
+</script>

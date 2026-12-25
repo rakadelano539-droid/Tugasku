@@ -1,2 +1,0 @@
-# Tugasku
-By ray
